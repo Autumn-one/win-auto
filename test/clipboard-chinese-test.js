@@ -9,7 +9,7 @@ async function test() {
 
   try {
     // 保存原内容
-    const original = await clipboard.getText();
+    const original = clipboard.getText();
 
     // 测试中文
     const tests = [
@@ -24,8 +24,12 @@ async function test() {
     for (const testText of tests) {
       console.log(`测试: "${testText}"`);
       
-      await clipboard.setText(testText);
-      const readText = await clipboard.getText();
+      clipboard.setText(testText);
+      
+      // 等待一小段时间确保剪贴板更新
+      await new Promise(resolve => setTimeout(resolve, 50));
+      
+      const readText = clipboard.getText();
       
       if (readText === testText) {
         console.log('  ✅ 通过\n');
@@ -38,7 +42,7 @@ async function test() {
 
     // 恢复原内容
     if (original) {
-      await clipboard.setText(original);
+      clipboard.setText(original);
     }
 
     console.log('测试完成！');

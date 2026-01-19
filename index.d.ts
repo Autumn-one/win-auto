@@ -1483,3 +1483,51 @@ export namespace env {
    */
   export function expand(str: string): string;
 }
+
+// ========== Power Module (电源管理) ==========
+
+export namespace power {
+  export interface PreventSleepOptions {
+    display?: boolean;
+  }
+
+  /**
+   * 关机
+   */
+  export function shutdown(force?: boolean): boolean;
+
+  /**
+   * 重启
+   */
+  export function restart(force?: boolean): boolean;
+
+  /**
+   * 注销
+   */
+  export function logoff(force?: boolean): boolean;
+
+  /**
+   * 锁定工作站
+   */
+  export function lock(): boolean;
+
+  /**
+   * 睡眠
+   */
+  export function sleep(hibernate?: boolean, force?: boolean): boolean;
+
+  /**
+   * 休眠
+   */
+  export function hibernate(force?: boolean): boolean;
+
+  /**
+   * 阻止系统休眠
+   */
+  export function preventSleep(options?: PreventSleepOptions): number;
+
+  /**
+   * 允许系统休眠
+   */
+  export function allowSleep(): number;
+}

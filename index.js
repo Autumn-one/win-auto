@@ -50,6 +50,7 @@ const webview = require('./lib/webview');
 const notification = require('./lib/notification');
 const file = require('./lib/file');
 const audio = require('./lib/audio');
+const fs = require('./lib/fs');
 
 module.exports = {
   mouse,
@@ -66,5 +67,6 @@ module.exports = {
   webview,
   notification,
   file,
-  audio
+  audio,
+  fs
 };

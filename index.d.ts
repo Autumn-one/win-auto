@@ -1277,3 +1277,112 @@ export namespace audio {
    */
   export function mute(mute?: boolean): Promise<void>;
 }
+
+// ========== FS Module (极简文件系统) ==========
+
+export namespace fs {
+  export interface FileInfo {
+    path: string;
+    name: string;
+    ext: string;
+    dir: string;
+    size: number;
+    isFile: boolean;
+    isDir: boolean;
+    modified: Date;
+    created: Date;
+  }
+
+  export interface TreeOptions {
+    dirs?: boolean;
+    filter?: (path: string) => boolean;
+  }
+
+  export interface ChainAPI {
+    // 读写
+    read(): string;
+    write(content: string): ChainAPI;
+    append(content: string): ChainAPI;
+    del(): ChainAPI;
+    
+    // 复制移动
+    copy(dest: string): ChainAPI;
+    move(dest: string): ChainAPI;
+    
+    // JSON
+    json(): any;
+    saveJson(data: any, pretty?: boolean): ChainAPI;
+    
+    // 目录
+    ls(): string[];
+    lsPath(): string[];
+    lsInfo(): FileInfo[];
+    tree(options?: TreeOptions): string[];
+    mkdir(): ChainAPI;
+    rmdir(): ChainAPI;
+    
+    // 信息
+    exists(): boolean;
+    info(): FileInfo | null;
+    isFile(): boolean;
+    isDir(): boolean;
+    size(): number;
+    formatSize(): string;
+    
+    // 搜索
+    find(pattern: string | RegExp): string[];
+    findByExt(ext: string): string[];
+    
+    // 路径
+    name(withExt?: boolean): string;
+    ext(): string;
+    dir(): string;
+    abs(): string;
+    join(...paths: string[]): ChainAPI;
+    
+    // 原始路径
+    path: string;
+  }
+
+  // 文件操作
+  export function read(p: string): string;
+  export function write(p: string, content: string): void;
+  export function append(p: string, content: string): void;
+  export function del(p: string): void;
+  export function copy(src: string, dest: string): void;
+  export function move(src: string, dest: string): void;
+  export function exists(p: string): boolean;
+
+  // JSON 操作
+  export function json(p: string): any;
+  export function saveJson(p: string, data: any, pretty?: boolean): void;
+
+  // 目录操作
+  export function ls(p: string): string[];
+  export function lsPath(p: string): string[];
+  export function lsInfo(p: string): FileInfo[];
+  export function tree(p: string, options?: TreeOptions): string[];
+  export function mkdir(p: string): void;
+  export function rmdir(p: string): void;
+
+  // 信息
+  export function info(p: string): FileInfo | null;
+  export function isFile(p: string): boolean;
+  export function isDir(p: string): boolean;
+  export function size(p: string): number;
+  export function formatSize(bytes: number): string;
+
+  // 搜索
+  export function find(p: string, pattern: string | RegExp): string[];
+  export function findByExt(p: string, ext: string): string[];
+
+  // 路径
+  export function join(...paths: string[]): string;
+  export function abs(p: string): string;
+  export function name(p: string, withExt?: boolean): string;
+  export function ext(p: string): string;
+  export function dir(p: string): string;
+
+  // 链式 API
+  export function $(p: string): ChainAPI;
+}

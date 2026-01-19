@@ -13,6 +13,7 @@
 - 💪 **TypeScript 支持** - 完整的类型定义
 - 🌏 **中文支持** - 智能输入，自动处理中文
 - 🎬 **录制回放** - 录制操作并回放
+- 🌐 **WebView 支持** - 轻量级 Web 界面
 
 ## 📦 安装
 
@@ -23,7 +24,7 @@ npm install win-auto
 ## 🚀 快速开始
 
 ```javascript
-const { mouse, keyboard, window, clipboard, screenshot } = require('win-auto');
+const { mouse, keyboard, window, clipboard, screenshot, webview } = require('win-auto');
 
 // 鼠标操作
 mouse.move(100, 200);
@@ -46,6 +47,9 @@ const text = clipboard.getText();
 
 // 截图
 await screenshot.capture('screenshot.bmp');
+
+// WebView
+await webview.showMessage('Hello from WebView!');
 ```
 
 ## 📖 完整功能
@@ -328,6 +332,84 @@ listener.keyboard.stop();
 listener.mouse.stop();
 ```
 
+### 🌐 WebView 界面
+
+```javascript
+const { webview } = require('win-auto');
+
+// 显示消息框
+await webview.showMessage('欢迎使用 win-auto！', {
+  title: '欢迎',
+  width: 500,
+  height: 300
+});
+
+// 显示自定义 HTML
+const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hello from WebView!</h1>
+    <button onclick="alert('Clicked!')">点击我</button>
+  </div>
+</body>
+</html>
+`;
+
+const view = await webview.showHTML(html, {
+  title: '自定义页面',
+  width: 800,
+  height: 600
+});
+
+// 等待窗口关闭
+await view.wait();
+
+// 显示网页
+await webview.showURL('https://www.example.com', {
+  title: '网页浏览器',
+  width: 1024,
+  height: 768
+});
+
+// 显示确认框
+const confirmed = await webview.showConfirm('确定要继续吗？', {
+  title: '确认'
+});
+
+// 使用 WebView 类
+const customView = new webview.WebView({
+  title: '我的应用',
+  width: 800,
+  height: 600,
+  resizable: true
+});
+
+await customView.show('<h1>Hello!</h1>');
+await customView.wait();
+customView.close();
+```
+
 ## 🎯 实战示例
 
 ### 自动化打开记事本并输入
@@ -426,6 +508,9 @@ node examples/utils-demo.js
 
 # 录制回放演示
 node examples/recorder-demo.js
+
+# WebView 演示
+node examples/webview-demo.js
 
 # 完整演示
 node examples/complete-demo.js

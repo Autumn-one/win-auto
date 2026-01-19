@@ -829,3 +829,87 @@ declare module './index' {
     }
   }
 }
+
+// ========== WebView Module ==========
+
+export namespace webview {
+  /**
+   * WebView 类
+   */
+  export class WebView {
+    constructor(options?: {
+      title?: string;
+      width?: number;
+      height?: number;
+      resizable?: boolean;
+      debug?: boolean;
+      html?: string;
+      url?: string;
+    });
+
+    /**
+     * 显示 WebView
+     */
+    show(content?: string): Promise<void>;
+
+    /**
+     * 关闭 WebView
+     */
+    close(): void;
+
+    /**
+     * 等待窗口关闭
+     */
+    wait(): Promise<void>;
+  }
+
+  /**
+   * 快速显示 HTML
+   */
+  export function showHTML(html: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+    resizable?: boolean;
+    debug?: boolean;
+  }): Promise<WebView>;
+
+  /**
+   * 快速显示 URL
+   */
+  export function showURL(url: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+    resizable?: boolean;
+    debug?: boolean;
+  }): Promise<WebView>;
+
+  /**
+   * 显示消息框
+   */
+  export function showMessage(message: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+  }): Promise<WebView>;
+
+  /**
+   * 显示输入框
+   */
+  export function showPrompt(prompt: string, options?: {
+    title?: string;
+    defaultValue?: string;
+    width?: number;
+    height?: number;
+  }): Promise<string | null>;
+
+  /**
+   * 显示确认框
+   */
+  export function showConfirm(message: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+  }): Promise<boolean>;
+}

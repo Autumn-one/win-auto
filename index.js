@@ -46,6 +46,7 @@ const process = require('./lib/process');
 const system = require('./lib/system');
 const utils = require('./lib/utils');
 const recorder = require('./lib/recorder');
+const webview = require('./lib/webview');
 
 module.exports = {
   mouse,
@@ -58,5 +59,6 @@ module.exports = {
   process,
   system,
   utils,
-  recorder
+  recorder,
+  webview
 };

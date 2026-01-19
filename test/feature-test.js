@@ -14,7 +14,11 @@ const {
   system,
   utils,
   recorder,
-  listener
+  listener,
+  webview,
+  notification,
+  file,
+  audio
 } = require('..');
 
 async function testModule(name, testFn) {
@@ -145,6 +149,43 @@ async function runTests() {
   results.push(await testModule('listener', async () => {
     if (!listener.keyboard || !listener.mouse) {
       throw new Error('listener 模块不完整');
+    }
+  }));
+
+  // 12. 测试 WebView
+  results.push(await testModule('webview', async () => {
+    if (typeof webview.WebView !== 'function') {
+      throw new Error('WebView 类未定义');
+    }
+    if (typeof webview.showHTML !== 'function') {
+      throw new Error('showHTML() 未定义');
+    }
+  }));
+
+  // 13. 测试通知
+  results.push(await testModule('notification', async () => {
+    if (typeof notification.show !== 'function') {
+      throw new Error('show() 未定义');
+    }
+  }));
+
+  // 14. 测试文件
+  results.push(await testModule('file', async () => {
+    if (typeof file.read !== 'function') {
+      throw new Error('read() 未定义');
+    }
+    if (typeof file.write !== 'function') {
+      throw new Error('write() 未定义');
+    }
+  }));
+
+  // 15. 测试音频
+  results.push(await testModule('audio', async () => {
+    if (typeof audio.play !== 'function') {
+      throw new Error('play() 未定义');
+    }
+    if (typeof audio.beep !== 'function') {
+      throw new Error('beep() 未定义');
     }
   }));
 

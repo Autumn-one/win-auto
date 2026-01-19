@@ -47,6 +47,9 @@ const system = require('./lib/system');
 const utils = require('./lib/utils');
 const recorder = require('./lib/recorder');
 const webview = require('./lib/webview');
+const notification = require('./lib/notification');
+const file = require('./lib/file');
+const audio = require('./lib/audio');
 
 module.exports = {
   mouse,
@@ -60,5 +63,8 @@ module.exports = {
   system,
   utils,
   recorder,
-  webview
+  webview,
+  notification,
+  file,
+  audio
 };

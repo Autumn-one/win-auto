@@ -913,3 +913,332 @@ export namespace webview {
     height?: number;
   }): Promise<boolean>;
 }
+
+
+// ========== WebView Module ==========
+
+export namespace webview {
+  /**
+   * WebView 类
+   */
+  export class WebView {
+    constructor(options?: {
+      title?: string;
+      width?: number;
+      height?: number;
+      resizable?: boolean;
+      debug?: boolean;
+      html?: string;
+      url?: string;
+    });
+
+    /**
+     * 显示 WebView
+     */
+    show(content?: string): Promise<void>;
+
+    /**
+     * 关闭 WebView
+     */
+    close(): void;
+
+    /**
+     * 等待窗口关闭
+     */
+    wait(): Promise<void>;
+  }
+
+  /**
+   * 快速显示 HTML
+   */
+  export function showHTML(html: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+    resizable?: boolean;
+    debug?: boolean;
+  }): Promise<WebView>;
+
+  /**
+   * 快速显示 URL
+   */
+  export function showURL(url: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+    resizable?: boolean;
+    debug?: boolean;
+  }): Promise<WebView>;
+
+  /**
+   * 显示消息框
+   */
+  export function showMessage(message: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+  }): Promise<WebView>;
+
+  /**
+   * 显示输入框
+   */
+  export function showPrompt(prompt: string, options?: {
+    title?: string;
+    defaultValue?: string;
+    width?: number;
+    height?: number;
+  }): Promise<string | null>;
+
+  /**
+   * 显示确认框
+   */
+  export function showConfirm(message: string, options?: {
+    title?: string;
+    width?: number;
+    height?: number;
+  }): Promise<boolean>;
+}
+
+
+// ========== Notification Module ==========
+
+export namespace notification {
+  /**
+   * 显示 Windows 通知
+   */
+  export function show(title: string, message: string, options?: {
+    appId?: string;
+    icon?: string;
+    sound?: boolean;
+  }): Promise<void>;
+
+  /**
+   * 显示成功通知
+   */
+  export function success(title: string, message: string, options?: object): Promise<void>;
+
+  /**
+   * 显示错误通知
+   */
+  export function error(title: string, message: string, options?: object): Promise<void>;
+
+  /**
+   * 显示警告通知
+   */
+  export function warning(title: string, message: string, options?: object): Promise<void>;
+
+  /**
+   * 显示信息通知
+   */
+  export function info(title: string, message: string, options?: object): Promise<void>;
+}
+
+// ========== File Module ==========
+
+export namespace file {
+  export interface FileStats {
+    size: number;
+    created: Date;
+    modified: Date;
+    accessed: Date;
+    isFile: boolean;
+    isDirectory: boolean;
+  }
+
+  export interface FileInfo extends FileStats {
+    name: string;
+    path: string;
+  }
+
+  /**
+   * 读取文件
+   */
+  export function read(filePath: string, encoding?: string): Promise<string>;
+
+  /**
+   * 写入文件
+   */
+  export function write(filePath: string, content: string, encoding?: string): Promise<void>;
+
+  /**
+   * 追加文件
+   */
+  export function append(filePath: string, content: string, encoding?: string): Promise<void>;
+
+  /**
+   * 删除文件
+   */
+  export function remove(filePath: string): Promise<void>;
+
+  /**
+   * 检查文件是否存在
+   */
+  export function exists(filePath: string): boolean;
+
+  /**
+   * 复制文件
+   */
+  export function copy(src: string, dest: string): Promise<void>;
+
+  /**
+   * 移动文件
+   */
+  export function move(src: string, dest: string): Promise<void>;
+
+  /**
+   * 获取文件信息
+   */
+  export function stat(filePath: string): Promise<FileStats>;
+
+  /**
+   * 读取 JSON 文件
+   */
+  export function readJSON(filePath: string): Promise<any>;
+
+  /**
+   * 写入 JSON 文件
+   */
+  export function writeJSON(filePath: string, data: any, pretty?: boolean): Promise<void>;
+
+  /**
+   * 列出目录内容
+   */
+  export function list(dirPath: string, options?: {
+    fullPath?: boolean;
+    withStats?: boolean;
+  }): Promise<string[] | FileInfo[]>;
+
+  /**
+   * 递归列出目录内容
+   */
+  export function listRecursive(dirPath: string, options?: {
+    includeDirs?: boolean;
+  }): Promise<string[]>;
+
+  /**
+   * 创建目录
+   */
+  export function mkdir(dirPath: string, recursive?: boolean): Promise<void>;
+
+  /**
+   * 确保目录存在
+   */
+  export function ensureDir(dirPath: string): Promise<void>;
+
+  /**
+   * 删除目录
+   */
+  export function rmdir(dirPath: string, recursive?: boolean): Promise<void>;
+
+  /**
+   * 获取文件扩展名
+   */
+  export function getExtension(filePath: string): string;
+
+  /**
+   * 获取文件名（不含扩展名）
+   */
+  export function getBasename(filePath: string): string;
+
+  /**
+   * 获取目录名
+   */
+  export function getDirname(filePath: string): string;
+
+  /**
+   * 连接路径
+   */
+  export function join(...paths: string[]): string;
+
+  /**
+   * 解析路径
+   */
+  export function resolve(filePath: string): string;
+
+  /**
+   * 格式化文件大小
+   */
+  export function formatSize(bytes: number): string;
+
+  /**
+   * 搜索文件
+   */
+  export function search(dirPath: string, pattern: string | RegExp): Promise<string[]>;
+}
+
+// ========== Audio Module ==========
+
+export namespace audio {
+  export const SystemSounds: {
+    ASTERISK: string;
+    EXCLAMATION: string;
+    HAND: string;
+    QUESTION: string;
+    DEFAULT: string;
+    WELCOME: string;
+    EXIT: string;
+  };
+
+  /**
+   * 播放音频文件
+   */
+  export function play(filePath: string, options?: {
+    async?: boolean;
+    loop?: boolean;
+  }): boolean;
+
+  /**
+   * 播放系统声音
+   */
+  export function playSystem(soundName: string, async?: boolean): boolean;
+
+  /**
+   * 停止播放
+   */
+  export function stop(): boolean;
+
+  /**
+   * 播放提示音
+   */
+  export function beep(frequency?: number, duration?: number): Promise<void>;
+
+  /**
+   * 播放错误声音
+   */
+  export function error(): boolean;
+
+  /**
+   * 播放警告声音
+   */
+  export function warning(): boolean;
+
+  /**
+   * 播放信息声音
+   */
+  export function info(): boolean;
+
+  /**
+   * 播放问题声音
+   */
+  export function question(): boolean;
+
+  /**
+   * 播放默认声音
+   */
+  export function defaultSound(): boolean;
+
+  /**
+   * 使用 PowerShell 播放音频
+   */
+  export function playWithPowerShell(filePath: string, wait?: boolean): Promise<void>;
+
+  /**
+   * 设置系统音量
+   */
+  export function setVolume(volume: number): Promise<void>;
+
+  /**
+   * 静音/取消静音
+   */
+  export function mute(mute?: boolean): Promise<void>;
+}

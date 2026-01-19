@@ -1,0 +1,50 @@
+/**
+ * win-auto - Simple Windows automation library for Node.js
+ * 
+ * @example
+ * const { mouse, keyboard, window, screen, listener } = require('win-auto');
+ * 
+ * // 鼠标操作
+ * mouse.move(100, 200);
+ * mouse.click('left');
+ * 
+ * // 键盘操作
+ * await keyboard.type('Hello World');
+ * await keyboard.hotkey('ctrl', 'c');
+ * 
+ * // 窗口操作
+ * const win = window.find('记事本');
+ * if (win) {
+ *   win.activate();
+ *   win.resize(800, 600);
+ * }
+ * 
+ * // 屏幕信息
+ * const { width, height } = screen.size();
+ * 
+ * // 事件监听
+ * listener.keyboard.on((event) => {
+ *   console.log('键盘事件:', event);
+ *   if (event.key === 'escape') {
+ *     return false; // 阻止 ESC 键
+ *   }
+ * });
+ * 
+ * listener.mouse.on((event) => {
+ *   console.log('鼠标事件:', event);
+ * });
+ */
+
+const mouse = require('./lib/mouse');
+const keyboard = require('./lib/keyboard');
+const window = require('./lib/window');
+const screen = require('./lib/screen');
+const listener = require('./lib/hook');
+
+module.exports = {
+  mouse,
+  keyboard,
+  window,
+  screen,
+  listener
+};

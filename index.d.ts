@@ -1386,3 +1386,49 @@ export namespace fs {
   // 链式 API
   export function $(p: string): ChainAPI;
 }
+
+// ========== Registry Module (注册表操作) ==========
+
+export namespace registry {
+  export interface RegistryValue {
+    name: string;
+    type: 'string' | 'expand_string' | 'binary' | 'dword' | 'qword' | 'unknown';
+  }
+
+  /**
+   * 读取注册表值
+   */
+  export function read(path: string, name: string): any;
+
+  /**
+   * 写入注册表值
+   */
+  export function write(path: string, name: string, value: any, type?: 'string' | 'dword' | 'qword' | 'binary'): boolean;
+
+  /**
+   * 删除注册表值
+   */
+  export function deleteValue(path: string, name: string): boolean;
+
+  /**
+   * 删除注册表键
+   */
+  export function deleteKey(path: string): boolean;
+
+  /**
+   * 检查键是否存在
+   */
+  export function exists(path: string): boolean;
+
+  /**
+   * 列出键下的所有值
+   */
+  export function listValues(path: string): RegistryValue[];
+
+  // 常量
+  export const HKEY_CLASSES_ROOT: number;
+  export const HKEY_CURRENT_USER: number;
+  export const HKEY_LOCAL_MACHINE: number;
+  export const HKEY_USERS: number;
+  export const HKEY_CURRENT_CONFIG: number;
+}

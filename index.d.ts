@@ -1432,3 +1432,54 @@ export namespace registry {
   export const HKEY_USERS: number;
   export const HKEY_CURRENT_CONFIG: number;
 }
+
+// ========== Env Module (环境变量) ==========
+
+export namespace env {
+  export interface EnvOptions {
+    user?: boolean;
+    system?: boolean;
+    separator?: string;
+    broadcast?: boolean;
+  }
+
+  /**
+   * 获取环境变量
+   */
+  export function get(name: string, options?: EnvOptions): string | null;
+
+  /**
+   * 设置环境变量
+   */
+  export function set(name: string, value: string, options?: EnvOptions): boolean;
+
+  /**
+   * 删除环境变量
+   */
+  export function del(name: string, options?: EnvOptions): boolean;
+
+  /**
+   * 追加到环境变量
+   */
+  export function append(name: string, value: string, options?: EnvOptions): boolean;
+
+  /**
+   * 从环境变量中移除值
+   */
+  export function remove(name: string, value: string, options?: EnvOptions): boolean;
+
+  /**
+   * 检查环境变量是否存在
+   */
+  export function exists(name: string, options?: EnvOptions): boolean;
+
+  /**
+   * 列出所有环境变量
+   */
+  export function list(options?: EnvOptions): { [key: string]: string };
+
+  /**
+   * 展开环境变量
+   */
+  export function expand(str: string): string;
+}

@@ -52,6 +52,7 @@ const file = require('./lib/file');
 const audio = require('./lib/audio');
 const fs = require('./lib/fs');
 const registry = require('./lib/registry');
+const env = require('./lib/env');
 
 module.exports = {
   mouse,
@@ -70,5 +71,6 @@ module.exports = {
   file,
   audio,
   fs,
-  registry
+  registry,
+  env
 };

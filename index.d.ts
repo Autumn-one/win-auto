@@ -327,67 +327,57 @@ export namespace clipboard {
   /**
    * 读取剪贴板文本
    */
-  export function getText(): Promise<string | null>;
+  export function getText(): string | null;
 
   /**
    * 写入文本到剪贴板
    */
-  export function setText(text: string): Promise<boolean>;
+  export function setText(text: string): boolean;
 
   /**
    * 清空剪贴板
    */
-  export function clear(): Promise<boolean>;
+  export function clear(): boolean;
 
   /**
    * 检查剪贴板是否有文本
    */
-  export function hasText(): Promise<boolean>;
-
-  /**
-   * 同步读取剪贴板
-   */
-  export function getTextSync(): string | null;
-
-  /**
-   * 同步写入剪贴板
-   */
-  export function setTextSync(text: string): boolean;
+  export function hasText(): boolean;
 
   /**
    * 复制文件到剪贴板
    */
-  export function setFiles(filePaths: string | string[]): Promise<boolean>;
+  export function setFiles(filePaths: string | string[]): boolean;
 
   /**
    * 获取剪贴板中的文件列表
    */
-  export function getFiles(): Promise<string[] | null>;
+  export function getFiles(): string[] | null;
 
   /**
    * 检查剪贴板是否包含文件
    */
-  export function hasFiles(): Promise<boolean>;
+  export function hasFiles(): boolean;
 
   /**
-   * 复制文件（同步）
+   * 检查剪贴板是否包含图片
    */
-  export function setFilesSync(filePaths: string | string[]): boolean;
+  export function hasImage(): boolean;
 
   /**
    * 获取剪贴板内容类型
    */
-  export function getType(): Promise<'text' | 'files' | 'image' | 'empty'>;
+  export function getType(): 'text' | 'files' | 'image' | 'empty';
 
   /**
-   * 获取剪贴板中的图片
+   * 获取剪贴板中的图片（保存为 BMP 文件）
    */
-  export function getImage(outputPath: string): Promise<boolean>;
+  export function getImage(outputPath: string): boolean;
 
   /**
-   * 复制图片到剪贴板
+   * 复制图片到剪贴板（仅支持 BMP 格式）
    */
-  export function setImage(imagePath: string): Promise<boolean>;
+  export function setImage(imagePath: string): boolean;
 }
 
 // ========== Screenshot Module ==========

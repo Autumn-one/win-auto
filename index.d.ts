@@ -320,3 +320,512 @@ export namespace listener {
     export function stop(): void;
   }
 }
+
+// ========== Clipboard Module ==========
+
+export namespace clipboard {
+  /**
+   * 读取剪贴板文本
+   */
+  export function getText(): string | null;
+
+  /**
+   * 写入文本到剪贴板
+   */
+  export function setText(text: string): boolean;
+
+  /**
+   * 清空剪贴板
+   */
+  export function clear(): boolean;
+
+  /**
+   * 检查剪贴板是否有文本
+   */
+  export function hasText(): boolean;
+}
+
+// ========== Screenshot Module ==========
+
+export namespace screenshot {
+  /**
+   * 全屏截图
+   */
+  export function captureScreen(): { width: number; height: number; data: Buffer } | null;
+
+  /**
+   * 截取屏幕区域
+   */
+  export function captureRegion(x: number, y: number, width: number, height: number): Buffer | null;
+
+  /**
+   * 截图并保存
+   */
+  export function capture(filename: string, options?: {
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+  }): Promise<boolean>;
+
+  /**
+   * 保存为 BMP 文件
+   */
+  export function saveBMP(imageData: Buffer, width: number, height: number, filename: string): void;
+
+  /**
+   * 保存为 PNG 文件
+   */
+  export function savePNG(imageData: Buffer, width: number, height: number, filename: string): Promise<void>;
+}
+
+// ========== Process Module ==========
+
+export namespace process {
+  export interface ProcessInfo {
+    name: string;
+    pid: number;
+    sessionName: string;
+    sessionNumber: number;
+    memUsage: string;
+  }
+
+  export interface ProcessDetails {
+    pid: number;
+    name: string;
+    path: string;
+    commandLine: string;
+    memoryUsage: number;
+  }
+
+  export interface ChildProcess {
+    pid: number;
+    process: any;
+    kill: (force?: boolean) => boolean;
+  }
+
+  /**
+   * 获取所有进程列表
+   */
+  export function getAll(): Promise<ProcessInfo[]>;
+
+  /**
+   * 根据名称查找进程
+   */
+  export function find(name: string): Promise<ProcessInfo[]>;
+
+  /**
+   * 根据 PID 查找进程
+   */
+  export function findByPid(pid: number): Promise<ProcessInfo | null>;
+
+  /**
+   * 终止进程
+   */
+  export function kill(pid: number, force?: boolean): boolean;
+
+  /**
+   * 根据名称终止进程
+   */
+  export function killByName(name: string, force?: boolean): Promise<number>;
+
+  /**
+   * 启动进程
+   */
+  export function start(command: string, options?: {
+    args?: string[];
+    cwd?: string;
+    detached?: boolean;
+    stdio?: any;
+  }): ChildProcess;
+
+  /**
+   * 检查进程是否存在
+   */
+  export function exists(pid: number): Promise<boolean>;
+
+  /**
+   * 检查进程是否正在运行
+   */
+  export function isRunning(name: string): Promise<boolean>;
+
+  /**
+   * 获取进程详细信息
+   */
+  export function getInfo(pid: number): Promise<ProcessDetails | null>;
+}
+
+// ========== System Module ==========
+
+export namespace system {
+  export interface CPUInfo {
+    model: string;
+    speed: number;
+    cores: number;
+    architecture: string;
+  }
+
+  export interface MemoryInfo {
+    total: number;
+    free: number;
+    used: number;
+    usedPercent: string;
+    totalGB: string;
+    freeGB: string;
+    usedGB: string;
+  }
+
+  export interface DiskInfo {
+    drive: string;
+    volumeName: string;
+    total: number;
+    free: number;
+    used: number;
+    usedPercent: string;
+    totalGB: string;
+    freeGB: string;
+    usedGB: string;
+  }
+
+  export interface SystemInfo {
+    platform: string;
+    type: string;
+    release: string;
+    version: string;
+    hostname: string;
+    arch: string;
+    uptime: number;
+    uptimeFormatted: string;
+  }
+
+  export interface NetworkInfo {
+    name: string;
+    ipv4: string | null;
+    ipv6: string | null;
+    mac: string | null;
+    internal: boolean;
+  }
+
+  export interface UserInfo {
+    username: string;
+    homedir: string;
+    shell: string | null;
+    uid: number;
+    gid: number;
+  }
+
+  export interface SystemStatus {
+    system: SystemInfo;
+    cpu: CPUInfo & { usage: number };
+    memory: MemoryInfo;
+    disks: DiskInfo[];
+    network: NetworkInfo[];
+    user: UserInfo;
+  }
+
+  /**
+   * 获取 CPU 信息
+   */
+  export function getCPUInfo(): CPUInfo;
+
+  /**
+   * 获取 CPU 使用率
+   */
+  export function getCPUUsage(interval?: number): Promise<number>;
+
+  /**
+   * 获取系统 CPU 使用率
+   */
+  export function getSystemCPUUsage(): Promise<number>;
+
+  /**
+   * 获取内存信息
+   */
+  export function getMemoryInfo(): MemoryInfo;
+
+  /**
+   * 获取磁盘信息
+   */
+  export function getDiskInfo(): Promise<DiskInfo[]>;
+
+  /**
+   * 获取系统信息
+   */
+  export function getSystemInfo(): SystemInfo;
+
+  /**
+   * 获取网络接口信息
+   */
+  export function getNetworkInfo(): NetworkInfo[];
+
+  /**
+   * 获取用户信息
+   */
+  export function getUserInfo(): UserInfo;
+
+  /**
+   * 获取完整的系统状态
+   */
+  export function getStatus(): Promise<SystemStatus>;
+}
+
+// ========== Utils Module ==========
+
+export namespace utils {
+  export interface Color {
+    r: number;
+    g: number;
+    b: number;
+    hex: string;
+  }
+
+  export interface Point {
+    x: number;
+    y: number;
+  }
+
+  export interface Rect {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }
+
+  /**
+   * 延迟函数
+   */
+  export function sleep(ms: number): Promise<void>;
+
+  /**
+   * 获取指定位置的像素颜色
+   */
+  export function getPixelColor(x: number, y: number): Color | null;
+
+  /**
+   * 获取鼠标当前位置的颜色
+   */
+  export function getColorAtCursor(): Color | null;
+
+  /**
+   * 比较两个颜色是否相似
+   */
+  export function colorMatch(color1: Color, color2: Color, tolerance?: number): boolean;
+
+  /**
+   * 等待指定位置出现指定颜色
+   */
+  export function waitForColor(x: number, y: number, color: Color, options?: {
+    timeout?: number;
+    interval?: number;
+    tolerance?: number;
+  }): Promise<boolean>;
+
+  /**
+   * 等待条件满足
+   */
+  export function waitFor(condition: () => boolean | Promise<boolean>, options?: {
+    timeout?: number;
+    interval?: number;
+  }): Promise<boolean>;
+
+  /**
+   * 重试执行函数
+   */
+  export function retry<T>(fn: () => T | Promise<T>, options?: {
+    retries?: number;
+    delay?: number;
+  }): Promise<T>;
+
+  /**
+   * 生成随机延迟
+   */
+  export function randomSleep(min: number, max: number): Promise<void>;
+
+  /**
+   * 计算两点之间的距离
+   */
+  export function distance(point1: Point, point2: Point): number;
+
+  /**
+   * 检查点是否在矩形内
+   */
+  export function pointInRect(point: Point, rect: Rect): boolean;
+
+  /**
+   * 生成随机坐标
+   */
+  export function randomPoint(rect: Rect): Point;
+
+  /**
+   * 颜色转换：十六进制转 RGB
+   */
+  export function hexToRgb(hex: string): Color | null;
+
+  /**
+   * 颜色转换：RGB 转十六进制
+   */
+  export function rgbToHex(r: number, g: number, b: number): string;
+}
+
+// ========== Recorder Module ==========
+
+export namespace recorder {
+  export interface RecordEvent {
+    type: 'mouse' | 'keyboard';
+    action: string;
+    timestamp: number;
+    [key: string]: any;
+  }
+
+  export interface RecordStats {
+    totalEvents: number;
+    mouseEvents: number;
+    keyboardEvents: number;
+    duration: number;
+  }
+
+  export class Recorder {
+    /**
+     * 开始录制
+     */
+    start(): void;
+
+    /**
+     * 停止录制
+     */
+    stop(): RecordEvent[];
+
+    /**
+     * 保存录制到文件
+     */
+    save(filename: string): void;
+
+    /**
+     * 从文件加载录制
+     */
+    load(filename: string): void;
+
+    /**
+     * 回放录制
+     */
+    play(options?: {
+      speed?: number;
+      skipMouse?: boolean;
+      skipKeyboard?: boolean;
+    }): Promise<void>;
+
+    /**
+     * 获取录制统计信息
+     */
+    getStats(): RecordStats;
+
+    /**
+     * 清空录制
+     */
+    clear(): void;
+
+    /**
+     * 是否正在录制
+     */
+    isRecording(): boolean;
+  }
+
+  /**
+   * 开始录制（默认实例）
+   */
+  export function start(): void;
+
+  /**
+   * 停止录制（默认实例）
+   */
+  export function stop(): RecordEvent[];
+
+  /**
+   * 保存录制到文件（默认实例）
+   */
+  export function save(filename: string): void;
+
+  /**
+   * 从文件加载录制（默认实例）
+   */
+  export function load(filename: string): void;
+
+  /**
+   * 回放录制（默认实例）
+   */
+  export function play(options?: {
+    speed?: number;
+    skipMouse?: boolean;
+    skipKeyboard?: boolean;
+  }): Promise<void>;
+
+  /**
+   * 获取录制统计信息（默认实例）
+   */
+  export function getStats(): RecordStats;
+
+  /**
+   * 清空录制（默认实例）
+   */
+  export function clear(): void;
+
+  /**
+   * 是否正在录制（默认实例）
+   */
+  export function isRecording(): boolean;
+}
+
+// ========== Enhanced Keyboard Module ==========
+
+declare module './index' {
+  namespace keyboard {
+    /**
+     * 使用剪贴板输入文本（支持中文）
+     */
+    export function typeWithClipboard(text: string): Promise<void>;
+
+    /**
+     * 智能输入文本（自动选择最佳方式）
+     */
+    export function typeAuto(text: string, interval?: number): Promise<void>;
+  }
+
+  namespace window {
+    interface Window {
+      /**
+       * 关闭窗口
+       */
+      close(): void;
+
+      /**
+       * 设置窗口置顶
+       */
+      setTopmost(topmost?: boolean): void;
+
+      /**
+       * 设置窗口透明度
+       */
+      setOpacity(opacity: number): void;
+
+      /**
+       * 闪烁窗口
+       */
+      flash(count?: number): void;
+
+      /**
+       * 获取窗口进程 ID
+       */
+      getProcessId(): number;
+
+      /**
+       * 判断窗口是否最小化
+       */
+      isMinimized(): boolean;
+
+      /**
+       * 判断窗口是否最大化
+       */
+      isMaximized(): boolean;
+    }
+  }
+}

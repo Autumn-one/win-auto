@@ -1,41 +1,113 @@
 # Changelog
 
+All notable changes to this project will be documented in this file.
+
+## [0.2.0] - 2025-01-19
+
+### Added
+
+#### 新模块
+- **clipboard** - 剪贴板操作模块
+  - `getText()` - 读取剪贴板文本
+  - `setText()` - 写入文本到剪贴板
+  - `clear()` - 清空剪贴板
+  - `hasText()` - 检查是否有文本
+
+- **screenshot** - 屏幕截图模块
+  - `captureScreen()` - 全屏截图
+  - `captureRegion()` - 区域截图
+  - `capture()` - 截图并保存
+  - `saveBMP()` - 保存为 BMP
+  - `savePNG()` - 保存为 PNG（需要 sharp）
+
+- **process** - 进程管理模块
+  - `getAll()` - 获取所有进程
+  - `find()` - 查找进程
+  - `findByPid()` - 根据 PID 查找
+  - `kill()` - 终止进程
+  - `killByName()` - 根据名称终止
+  - `start()` - 启动进程
+  - `exists()` - 检查进程是否存在
+  - `isRunning()` - 检查是否运行
+  - `getInfo()` - 获取进程详细信息
+
+- **system** - 系统信息模块
+  - `getCPUInfo()` - CPU 信息
+  - `getCPUUsage()` - CPU 使用率
+  - `getSystemCPUUsage()` - 系统 CPU 使用率
+  - `getMemoryInfo()` - 内存信息
+  - `getDiskInfo()` - 磁盘信息
+  - `getSystemInfo()` - 系统信息
+  - `getNetworkInfo()` - 网络接口信息
+  - `getUserInfo()` - 用户信息
+  - `getStatus()` - 完整系统状态
+
+- **utils** - 实用工具模块
+  - `sleep()` - 延迟
+  - `randomSleep()` - 随机延迟
+  - `getPixelColor()` - 获取像素颜色
+  - `getColorAtCursor()` - 获取鼠标位置颜色
+  - `colorMatch()` - 颜色匹配
+  - `waitForColor()` - 等待颜色出现
+  - `waitFor()` - 等待条件满足
+  - `retry()` - 重试机制
+  - `distance()` - 计算距离
+  - `pointInRect()` - 点在矩形内判断
+  - `randomPoint()` - 生成随机坐标
+  - `hexToRgb()` - 十六进制转 RGB
+  - `rgbToHex()` - RGB 转十六进制
+
+- **recorder** - 录制和回放模块
+  - `start()` - 开始录制
+  - `stop()` - 停止录制
+  - `save()` - 保存录制
+  - `load()` - 加载录制
+  - `play()` - 回放录制
+  - `getStats()` - 获取统计信息
+  - `clear()` - 清空录制
+  - `isRecording()` - 是否正在录制
+
+#### 增强现有功能
+
+**keyboard 模块**
+- `typeWithClipboard()` - 使用剪贴板输入（支持中文）
+- `typeAuto()` - 智能输入（自动选择最佳方式）
+
+**window 模块**
+- `close()` - 关闭窗口
+- `setTopmost()` - 设置窗口置顶
+- `setOpacity()` - 设置窗口透明度
+- `flash()` - 闪烁窗口
+- `getProcessId()` - 获取窗口进程 ID
+- `isMinimized()` - 判断是否最小化
+- `isMaximized()` - 判断是否最大化
+
+#### 新示例
+- `clipboard-demo.js` - 剪贴板演示
+- `screenshot-demo.js` - 截图演示
+- `process-demo.js` - 进程管理演示
+- `system-demo.js` - 系统信息演示
+- `utils-demo.js` - 实用工具演示
+- `recorder-demo.js` - 录制回放演示
+
+### Changed
+- 库名称从 `win-automation` 改为 `win-auto`
+- 更新了所有文档和示例
+- 完善了 TypeScript 类型定义
+
+### Improved
+- 更好的中文输入支持
+- 更完善的错误处理
+- 更详细的文档和示例
+
 ## [0.1.0] - 2025-01-19
 
-### 首次发布
-
-#### 功能特性
-- ✅ **鼠标控制**
-  - 获取/设置鼠标位置
-  - 平滑移动动画
-  - 左键/右键/中键点击
-  - 双击
-  - 拖拽
-  - 滚轮滚动
-
-- ✅ **键盘控制**
-  - 按键按下/释放
-  - 文本输入
-  - 组合键（热键）
-  - 支持所有常用按键
-
-- ✅ **窗口管理**
-  - 查找窗口
-  - 获取所有窗口
-  - 获取活动窗口
-  - 激活/最大化/最小化/隐藏窗口
-  - 移动和调整窗口大小
-  - 获取窗口标题和位置
-
-- ✅ **屏幕信息**
-  - 获取屏幕分辨率
-
-#### 技术特性
-- 基于 koffi FFI，零编译
-- 完整的 TypeScript 类型定义
-- 直接调用 Windows API，性能优秀
-- 简洁的 API 设计
-
-#### 已知限制
-- 仅支持 Windows 系统
-- 中文输入需要特殊处理（未来版本将支持）
+### Added
+- 初始版本发布
+- 鼠标控制功能
+- 键盘控制功能
+- 窗口管理功能
+- 屏幕信息功能
+- 全局事件监听功能
+- TypeScript 类型定义
+- 基础示例和文档

@@ -1,7 +1,7 @@
 {
   "name": "win-auto",
-  "version": "0.1.0",
-  "description": "Simple Windows automation library for Node.js - Control mouse, keyboard, windows with zero compilation",
+  "version": "0.2.0",
+  "description": "Powerful Windows automation library for Node.js - Mouse, Keyboard, Window, Clipboard, Screenshot, Process, System with zero compilation",
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
@@ -16,7 +16,13 @@
     "desktop",
     "control",
     "pyautogui",
-    "robotjs"
+    "robotjs",
+    "clipboard",
+    "screenshot",
+    "process",
+    "system",
+    "recorder",
+    "window-management"
   ],
   "author": "win-auto contributors",
   "license": "MIT",

@@ -40,11 +40,23 @@ const keyboard = require('./lib/keyboard');
 const window = require('./lib/window');
 const screen = require('./lib/screen');
 const listener = require('./lib/hook');
+const clipboard = require('./lib/clipboard');
+const screenshot = require('./lib/screenshot');
+const process = require('./lib/process');
+const system = require('./lib/system');
+const utils = require('./lib/utils');
+const recorder = require('./lib/recorder');
 
 module.exports = {
   mouse,
   keyboard,
   window,
   screen,
-  listener
+  listener,
+  clipboard,
+  screenshot,
+  process,
+  system,
+  utils,
+  recorder
 };

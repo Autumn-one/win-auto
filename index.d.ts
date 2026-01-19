@@ -327,22 +327,67 @@ export namespace clipboard {
   /**
    * 读取剪贴板文本
    */
-  export function getText(): string | null;
+  export function getText(): Promise<string | null>;
 
   /**
    * 写入文本到剪贴板
    */
-  export function setText(text: string): boolean;
+  export function setText(text: string): Promise<boolean>;
 
   /**
    * 清空剪贴板
    */
-  export function clear(): boolean;
+  export function clear(): Promise<boolean>;
 
   /**
    * 检查剪贴板是否有文本
    */
-  export function hasText(): boolean;
+  export function hasText(): Promise<boolean>;
+
+  /**
+   * 同步读取剪贴板
+   */
+  export function getTextSync(): string | null;
+
+  /**
+   * 同步写入剪贴板
+   */
+  export function setTextSync(text: string): boolean;
+
+  /**
+   * 复制文件到剪贴板
+   */
+  export function setFiles(filePaths: string | string[]): Promise<boolean>;
+
+  /**
+   * 获取剪贴板中的文件列表
+   */
+  export function getFiles(): Promise<string[] | null>;
+
+  /**
+   * 检查剪贴板是否包含文件
+   */
+  export function hasFiles(): Promise<boolean>;
+
+  /**
+   * 复制文件（同步）
+   */
+  export function setFilesSync(filePaths: string | string[]): boolean;
+
+  /**
+   * 获取剪贴板内容类型
+   */
+  export function getType(): Promise<'text' | 'files' | 'image' | 'empty'>;
+
+  /**
+   * 获取剪贴板中的图片
+   */
+  export function getImage(outputPath: string): Promise<boolean>;
+
+  /**
+   * 复制图片到剪贴板
+   */
+  export function setImage(imagePath: string): Promise<boolean>;
 }
 
 // ========== Screenshot Module ==========

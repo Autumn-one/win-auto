@@ -1851,3 +1851,47 @@ export namespace scheduler {
    */
   export function interval(name: string, command: string, minutes: number): boolean;
 }
+
+// ========== Zip Module (压缩解压) ==========
+
+export namespace zip {
+  export interface ZipEntry {
+    name: string;
+    size: number;
+    compressedSize: number;
+  }
+
+  export interface ZipOptions {
+    force?: boolean;
+  }
+
+  /**
+   * 压缩文件或文件夹
+   */
+  export function compress(source: string | string[], destination: string, options?: ZipOptions): boolean;
+
+  /**
+   * 解压文件
+   */
+  export function extract(source: string, destination: string, options?: ZipOptions): boolean;
+
+  /**
+   * 列出 ZIP 文件内容
+   */
+  export function list(zipPath: string): ZipEntry[] | null;
+
+  /**
+   * 检查是否为 ZIP 文件
+   */
+  export function isZip(filePath: string): boolean;
+
+  /**
+   * 添加文件到 ZIP
+   */
+  export function add(zipPath: string, files: string | string[]): boolean;
+
+  /**
+   * 从 ZIP 中提取单个文件
+   */
+  export function extractFile(zipPath: string, fileName: string, destination: string): boolean;
+}

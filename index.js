@@ -58,6 +58,7 @@ const shortcut = require('./lib/shortcut');
 const cli = require('./lib/cli');
 const service = require('./lib/service');
 const scheduler = require('./lib/scheduler');
+const zip = require('./lib/zip');
 
 module.exports = {
   mouse,
@@ -82,5 +83,6 @@ module.exports = {
   shortcut,
   cli,
   service,
-  scheduler
+  scheduler,
+  zip
 };

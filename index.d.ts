@@ -1605,3 +1605,90 @@ export namespace shortcut {
    */
   export function createInStartMenu(name: string, options: ShortcutOptions): boolean;
 }
+
+// ========== CLI Module (命令行增强) ==========
+
+export namespace cli {
+  export interface RunOptions {
+    cwd?: string;
+    encoding?: string;
+    timeout?: number;
+    throwError?: boolean;
+  }
+
+  export interface RunResult {
+    code: number;
+    stdout: string;
+    stderr: string;
+  }
+
+  export interface BatchOptions {
+    args?: string[];
+    cwd?: string;
+  }
+
+  export interface ScriptOptions {
+    isFile?: boolean;
+    cwd?: string;
+  }
+
+  export interface WindowOptions {
+    title?: string;
+    wait?: boolean;
+  }
+
+  /**
+   * 运行命令（同步）
+   */
+  export function run(command: string, options?: RunOptions): string;
+
+  /**
+   * 运行命令（异步）
+   */
+  export function runAsync(command: string, options?: RunOptions): Promise<string>;
+
+  /**
+   * 以管理员权限运行
+   */
+  export function runAdmin(command: string, options?: { wait?: boolean }): boolean;
+
+  /**
+   * 隐藏窗口运行
+   */
+  export function runHidden(command: string, options?: { cwd?: string }): Promise<RunResult>;
+
+  /**
+   * 以指定用户身份运行
+   */
+  export function runAs(username: string, password: string, command: string): boolean;
+
+  /**
+   * 运行批处理文件
+   */
+  export function runBatch(batchFile: string, options?: BatchOptions): string;
+
+  /**
+   * 运行 PowerShell 脚本
+   */
+  export function runPowerShell(script: string, options?: ScriptOptions): string;
+
+  /**
+   * 运行 VBScript
+   */
+  export function runVBScript(script: string, options?: ScriptOptions): string;
+
+  /**
+   * 检查命令是否存在
+   */
+  export function exists(command: string): boolean;
+
+  /**
+   * 获取命令路径
+   */
+  export function which(command: string): string | null;
+
+  /**
+   * 在新窗口运行命令
+   */
+  export function runInNewWindow(command: string, options?: WindowOptions): void;
+}

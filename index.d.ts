@@ -1692,3 +1692,64 @@ export namespace cli {
    */
   export function runInNewWindow(command: string, options?: WindowOptions): void;
 }
+
+// ========== Service Module (服务管理) ==========
+
+export namespace service {
+  export interface ServiceInfo {
+    name: string;
+    displayName?: string;
+    state: string;
+  }
+
+  export interface ServiceStatus {
+    state: string;
+    stateCode: number;
+    running: boolean;
+  }
+
+  /**
+   * 启动服务
+   */
+  export function start(serviceName: string): boolean;
+
+  /**
+   * 停止服务
+   */
+  export function stop(serviceName: string): boolean;
+
+  /**
+   * 暂停服务
+   */
+  export function pause(serviceName: string): boolean;
+
+  /**
+   * 恢复服务
+   */
+  export function resume(serviceName: string): boolean;
+
+  /**
+   * 重启服务
+   */
+  export function restart(serviceName: string): boolean;
+
+  /**
+   * 查询服务状态
+   */
+  export function status(serviceName: string): ServiceStatus | null;
+
+  /**
+   * 检查服务是否运行
+   */
+  export function isRunning(serviceName: string): boolean;
+
+  /**
+   * 列出所有服务
+   */
+  export function list(): ServiceInfo[];
+
+  /**
+   * 查找服务
+   */
+  export function find(name: string): ServiceInfo[];
+}

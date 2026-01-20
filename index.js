@@ -56,6 +56,7 @@ const env = require('./lib/env');
 const power = require('./lib/power');
 const shortcut = require('./lib/shortcut');
 const cli = require('./lib/cli');
+const service = require('./lib/service');
 
 module.exports = {
   mouse,
@@ -78,5 +79,6 @@ module.exports = {
   env,
   power,
   shortcut,
-  cli
+  cli,
+  service
 };

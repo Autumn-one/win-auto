@@ -54,6 +54,7 @@ const fs = require('./lib/fs');
 const registry = require('./lib/registry');
 const env = require('./lib/env');
 const power = require('./lib/power');
+const shortcut = require('./lib/shortcut');
 
 module.exports = {
   mouse,
@@ -74,5 +75,6 @@ module.exports = {
   fs,
   registry,
   env,
-  power
+  power,
+  shortcut
 };

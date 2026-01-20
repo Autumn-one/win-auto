@@ -1531,3 +1531,77 @@ export namespace power {
    */
   export function allowSleep(): number;
 }
+
+// ========== Shortcut Module (快捷方式) ==========
+
+export namespace shortcut {
+  export interface ShortcutOptions {
+    target: string;
+    args?: string;
+    workingDir?: string;
+    description?: string;
+    icon?: string;
+    iconIndex?: number;
+    windowStyle?: 1 | 3 | 7;  // 1=正常, 3=最大化, 7=最小化
+    hotkey?: string;
+  }
+
+  export interface ShortcutInfo {
+    target: string;
+    args: string;
+    workingDir: string;
+    description: string;
+    icon: string;
+    iconIndex: number;
+    windowStyle: number;
+    hotkey: string;
+  }
+
+  export const SpecialFolders: {
+    DESKTOP: string;
+    PROGRAMS: string;
+    STARTUP: string;
+    RECENT: string;
+    SENDTO: string;
+    STARTMENU: string;
+    FAVORITES: string;
+    APPDATA: string;
+    FONTS: string;
+    MYDOCUMENTS: string;
+  };
+
+  /**
+   * 创建快捷方式
+   */
+  export function create(linkPath: string, options: ShortcutOptions): boolean;
+
+  /**
+   * 读取快捷方式信息
+   */
+  export function read(linkPath: string): ShortcutInfo | null;
+
+  /**
+   * 删除快捷方式
+   */
+  export function remove(linkPath: string): boolean;
+
+  /**
+   * 检查是否为快捷方式
+   */
+  export function isShortcut(linkPath: string): boolean;
+
+  /**
+   * 获取特殊文件夹路径
+   */
+  export function getSpecialFolder(folder: string): string | null;
+
+  /**
+   * 在桌面创建快捷方式
+   */
+  export function createOnDesktop(name: string, options: ShortcutOptions): boolean;
+
+  /**
+   * 在开始菜单创建快捷方式
+   */
+  export function createInStartMenu(name: string, options: ShortcutOptions): boolean;
+}

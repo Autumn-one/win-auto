@@ -62,6 +62,7 @@ const zip = require('./lib/zip');
 const crypto = require('./lib/crypto');
 const printer = require('./lib/printer');
 const monitor = require('./lib/monitor');
+const clipboardHistory = require('./lib/clipboardHistory');
 
 module.exports = {
   mouse,
@@ -90,5 +91,6 @@ module.exports = {
   zip,
   crypto,
   printer,
-  monitor
+  monitor,
+  clipboardHistory
 };

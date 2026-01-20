@@ -2211,3 +2211,133 @@ export namespace monitor {
    */
   export function isRunning(): boolean;
 }
+
+// ========== ClipboardHistory Module (剪贴板历史) ==========
+
+export namespace clipboardHistory {
+  export interface HistoryEntry {
+    type: 'text' | 'files' | 'image';
+    content: any;
+    timestamp: number;
+  }
+
+  export interface HistoryStats {
+    total: number;
+    text: number;
+    files: number;
+    image: number;
+    maxSize: number;
+    running: boolean;
+  }
+
+  export interface HistoryOptions {
+    maxSize?: number;
+    interval?: number;
+    storageFile?: string;
+  }
+
+  /**
+   * 剪贴板历史类
+   */
+  export class ClipboardHistory {
+    constructor(options?: HistoryOptions);
+    start(): void;
+    stop(): void;
+    check(): void;
+    add(entry: HistoryEntry): void;
+    getHistory(): HistoryEntry[];
+    get(index: number): HistoryEntry | null;
+    clear(): void;
+    restore(index: number): boolean;
+    search(query: string): HistoryEntry[];
+    remove(index: number): boolean;
+    on(callback: (entry: HistoryEntry) => void): void;
+    off(callback: (entry: HistoryEntry) => void): void;
+    save(): boolean;
+    load(): boolean;
+    export(filePath: string): boolean;
+    import(filePath: string): boolean;
+    getStats(): HistoryStats;
+    isRunning(): boolean;
+  }
+
+  /**
+   * 开始监控（默认实例）
+   */
+  export function start(): void;
+
+  /**
+   * 停止监控（默认实例）
+   */
+  export function stop(): void;
+
+  /**
+   * 获取历史记录（默认实例）
+   */
+  export function getHistory(): HistoryEntry[];
+
+  /**
+   * 获取指定记录（默认实例）
+   */
+  export function get(index: number): HistoryEntry | null;
+
+  /**
+   * 清空历史记录（默认实例）
+   */
+  export function clear(): void;
+
+  /**
+   * 恢复记录到剪贴板（默认实例）
+   */
+  export function restore(index: number): boolean;
+
+  /**
+   * 搜索历史记录（默认实例）
+   */
+  export function search(query: string): HistoryEntry[];
+
+  /**
+   * 删除指定记录（默认实例）
+   */
+  export function remove(index: number): boolean;
+
+  /**
+   * 添加变化回调（默认实例）
+   */
+  export function on(callback: (entry: HistoryEntry) => void): void;
+
+  /**
+   * 移除变化回调（默认实例）
+   */
+  export function off(callback: (entry: HistoryEntry) => void): void;
+
+  /**
+   * 保存历史记录（默认实例）
+   */
+  export function save(): boolean;
+
+  /**
+   * 加载历史记录（默认实例）
+   */
+  export function load(): boolean;
+
+  /**
+   * 导出历史记录（默认实例）
+   */
+  export function _export(filePath: string): boolean;
+
+  /**
+   * 导入历史记录（默认实例）
+   */
+  export function _import(filePath: string): boolean;
+
+  /**
+   * 获取统计信息（默认实例）
+   */
+  export function getStats(): HistoryStats;
+
+  /**
+   * 是否正在运行（默认实例）
+   */
+  export function isRunning(): boolean;
+}

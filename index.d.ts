@@ -1895,3 +1895,87 @@ export namespace zip {
    */
   export function extractFile(zipPath: string, fileName: string, destination: string): boolean;
 }
+
+// ========== Crypto Module (加密解密) ==========
+
+export namespace crypto {
+  /**
+   * 加密文本
+   */
+  export function encrypt(text: string, password: string): string;
+
+  /**
+   * 解密文本
+   */
+  export function decrypt(encryptedText: string, password: string): string | null;
+
+  /**
+   * 加密文件
+   */
+  export function encryptFile(inputPath: string, outputPath: string, password: string): Promise<boolean>;
+
+  /**
+   * 解密文件
+   */
+  export function decryptFile(inputPath: string, outputPath: string, password: string): Promise<boolean>;
+
+  /**
+   * 计算哈希值
+   */
+  export function hash(text: string, algorithm?: 'md5' | 'sha1' | 'sha256' | 'sha512'): string;
+
+  /**
+   * 计算文件哈希值
+   */
+  export function hashFile(filePath: string, algorithm?: 'md5' | 'sha1' | 'sha256' | 'sha512'): Promise<string>;
+
+  /**
+   * 生成随机字符串
+   */
+  export function random(length?: number, encoding?: 'hex' | 'base64'): string;
+
+  /**
+   * 生成 UUID
+   */
+  export function uuid(): string;
+
+  /**
+   * HMAC 签名
+   */
+  export function hmac(text: string, secret: string, algorithm?: string): string;
+
+  /**
+   * Base64 编码
+   */
+  export function base64Encode(text: string): string;
+
+  /**
+   * Base64 解码
+   */
+  export function base64Decode(encoded: string): string;
+
+  /**
+   * MD5 哈希
+   */
+  export function md5(text: string): string;
+
+  /**
+   * SHA1 哈希
+   */
+  export function sha1(text: string): string;
+
+  /**
+   * SHA256 哈希
+   */
+  export function sha256(text: string): string;
+
+  /**
+   * SHA512 哈希
+   */
+  export function sha512(text: string): string;
+
+  /**
+   * 比较两个哈希值
+   */
+  export function compareHash(a: string, b: string): boolean;
+}

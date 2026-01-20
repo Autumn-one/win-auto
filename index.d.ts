@@ -2062,3 +2062,152 @@ export namespace printer {
    */
   export function getJobs(name: string): PrintJob[];
 }
+
+// ========== Monitor Module (性能监控) ==========
+
+export namespace monitor {
+  export interface CPUInfo {
+    usage: number;
+    cores: number;
+    model: string;
+  }
+
+  export interface MemoryInfo {
+    total: number;
+    free: number;
+    used: number;
+    usedPercent: number;
+    totalGB: string;
+    freeGB: string;
+    usedGB: string;
+  }
+
+  export interface DiskInfo {
+    drive: string;
+    volumeName: string;
+    total: number;
+    free: number;
+    used: number;
+    usedPercent: number;
+    totalGB: string;
+    freeGB: string;
+    usedGB: string;
+  }
+
+  export interface NetworkInfo {
+    received: number;
+    sent: number;
+    receivedMB: string;
+    sentMB: string;
+    receivedGB: string;
+    sentGB: string;
+  }
+
+  export interface UptimeInfo {
+    seconds: number;
+    formatted: string;
+    days: number;
+    hours: number;
+    minutes: number;
+  }
+
+  export interface Snapshot {
+    timestamp: string;
+    cpu: CPUInfo;
+    memory: MemoryInfo;
+    disk: DiskInfo[];
+    network: NetworkInfo;
+    uptime: UptimeInfo;
+    processCount: number;
+  }
+
+  /**
+   * 获取 CPU 使用率
+   */
+  export function getCPUUsage(interval?: number): Promise<number>;
+
+  /**
+   * 获取系统 CPU 使用率
+   */
+  export function getSystemCPU(): Promise<number>;
+
+  /**
+   * 获取内存使用情况
+   */
+  export function getMemory(): MemoryInfo;
+
+  /**
+   * 获取磁盘使用情况
+   */
+  export function getDisk(): Promise<DiskInfo[]>;
+
+  /**
+   * 获取网络流量
+   */
+  export function getNetwork(): Promise<NetworkInfo>;
+
+  /**
+   * 获取进程数量
+   */
+  export function getProcessCount(): number;
+
+  /**
+   * 获取系统运行时间
+   */
+  export function getUptime(): UptimeInfo;
+
+  /**
+   * 获取系统快照
+   */
+  export function snapshot(): Promise<Snapshot>;
+
+  /**
+   * 监控类
+   */
+  export class Monitor {
+    constructor(interval?: number);
+    start(): void;
+    stop(): void;
+    on(callback: (data: Snapshot) => void): void;
+    off(callback: (data: Snapshot) => void): void;
+    getHistory(): Snapshot[];
+    clearHistory(): void;
+    setMaxHistory(max: number): void;
+    isRunning(): boolean;
+  }
+
+  /**
+   * 开始监控（默认实例）
+   */
+  export function start(): void;
+
+  /**
+   * 停止监控（默认实例）
+   */
+  export function stop(): void;
+
+  /**
+   * 添加监控回调（默认实例）
+   */
+  export function on(callback: (data: Snapshot) => void): void;
+
+  /**
+   * 移除监控回调（默认实例）
+   */
+  export function off(callback: (data: Snapshot) => void): void;
+
+  /**
+   * 获取历史记录（默认实例）
+   */
+  export function getHistory(): Snapshot[];
+
+  /**
+   * 清空历史记录（默认实例）
+   */
+  export function clearHistory(): void;
+
+  /**
+   * 是否正在运行（默认实例）
+   */
+  export function isRunning(): boolean;
+}

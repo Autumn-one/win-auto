@@ -61,6 +61,7 @@ const scheduler = require('./lib/scheduler');
 const zip = require('./lib/zip');
 const crypto = require('./lib/crypto');
 const printer = require('./lib/printer');
+const monitor = require('./lib/monitor');
 
 module.exports = {
   mouse,
@@ -88,5 +89,6 @@ module.exports = {
   scheduler,
   zip,
   crypto,
-  printer
+  printer,
+  monitor
 };

@@ -1979,3 +1979,86 @@ export namespace crypto {
    */
   export function compareHash(a: string, b: string): boolean;
 }
+
+// ========== Printer Module (打印机管理) ==========
+
+export namespace printer {
+  export interface PrinterInfo {
+    name: string;
+    default: boolean;
+    driver: string;
+    port: string;
+    status: number;
+  }
+
+  export interface PrintJob {
+    id: number;
+    document: string;
+    user: string;
+    status: string;
+  }
+
+  export interface PrintOptions {
+    printer?: string;
+  }
+
+  /**
+   * 列出所有打印机
+   */
+  export function list(): PrinterInfo[];
+
+  /**
+   * 获取默认打印机
+   */
+  export function getDefault(): string | null;
+
+  /**
+   * 设置默认打印机
+   */
+  export function setDefault(printerName: string): boolean;
+
+  /**
+   * 打印文件
+   */
+  export function print(filePath: string, options?: PrintOptions): boolean;
+
+  /**
+   * 打印文本
+   */
+  export function printText(text: string, options?: PrintOptions): boolean;
+
+  /**
+   * 查找打印机
+   */
+  export function find(name: string): PrinterInfo[];
+
+  /**
+   * 检查打印机是否存在
+   */
+  export function exists(name: string): boolean;
+
+  /**
+   * 获取打印机状态
+   */
+  export function status(name: string): PrinterInfo | null;
+
+  /**
+   * 暂停打印机
+   */
+  export function pause(name: string): boolean;
+
+  /**
+   * 恢复打印机
+   */
+  export function resume(name: string): boolean;
+
+  /**
+   * 取消所有打印任务
+   */
+  export function cancelAll(name: string): boolean;
+
+  /**
+   * 获取打印任务列表
+   */
+  export function getJobs(name: string): PrintJob[];
+}

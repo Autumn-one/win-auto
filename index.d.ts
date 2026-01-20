@@ -1753,3 +1753,101 @@ export namespace service {
    */
   export function find(name: string): ServiceInfo[];
 }
+
+// ========== Scheduler Module (任务计划程序) ==========
+
+export namespace scheduler {
+  export interface TaskInfo {
+    name: string;
+    nextRun: string;
+    status: string;
+    lastRun: string;
+    lastResult: string;
+    author: string;
+    taskToRun: string;
+    startIn: string;
+    comment: string;
+  }
+
+  export interface CreateOptions {
+    command: string;
+    trigger?: 'once' | 'daily' | 'weekly' | 'monthly' | 'onstart' | 'onlogon' | 'onidle' | 'minute';
+    startTime?: string;
+    startDate?: string;
+    interval?: number;
+    days?: string;
+    runLevel?: 'limited' | 'highest';
+    user?: string;
+    password?: string;
+  }
+
+  /**
+   * 创建任务
+   */
+  export function create(name: string, options: CreateOptions): boolean;
+
+  /**
+   * 删除任务
+   */
+  export function remove(name: string): boolean;
+
+  /**
+   * 运行任务
+   */
+  export function run(name: string): boolean;
+
+  /**
+   * 停止任务
+   */
+  export function stop(name: string): boolean;
+
+  /**
+   * 启用任务
+   */
+  export function enable(name: string): boolean;
+
+  /**
+   * 禁用任务
+   */
+  export function disable(name: string): boolean;
+
+  /**
+   * 列出所有任务
+   */
+  export function list(): TaskInfo[];
+
+  /**
+   * 查找任务
+   */
+  export function find(name: string): TaskInfo[];
+
+  /**
+   * 检查任务是否存在
+   */
+  export function exists(name: string): boolean;
+
+  /**
+   * 创建每日任务
+   */
+  export function daily(name: string, command: string, time: string): boolean;
+
+  /**
+   * 创建每周任务
+   */
+  export function weekly(name: string, command: string, days: string, time: string): boolean;
+
+  /**
+   * 创建开机启动任务
+   */
+  export function onStartup(name: string, command: string): boolean;
+
+  /**
+   * 创建登录时任务
+   */
+  export function onLogon(name: string, command: string): boolean;
+
+  /**
+   * 创建间隔任务
+   */
+  export function interval(name: string, command: string, minutes: number): boolean;
+}

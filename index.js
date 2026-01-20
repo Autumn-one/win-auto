@@ -57,6 +57,7 @@ const power = require('./lib/power');
 const shortcut = require('./lib/shortcut');
 const cli = require('./lib/cli');
 const service = require('./lib/service');
+const scheduler = require('./lib/scheduler');
 
 module.exports = {
   mouse,
@@ -80,5 +81,6 @@ module.exports = {
   power,
   shortcut,
   cli,
-  service
+  service,
+  scheduler
 };
